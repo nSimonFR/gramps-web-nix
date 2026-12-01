@@ -72,10 +72,6 @@ buildPythonPackage rec {
     # fixes TestMediaArchiv::test_create_archive which tries to use an example
     # zip file from the nix store (which has non-zip compatible timestamps)
     ./remove-zip-timestamp-strictness.patch
-    # The frontend starts an OIDC login without a tree, which a multi-tree
-    # setup rejected ("tree is required"), so SSO could never sign in. A linked
-    # account keeps its own tree; an unlinked one is refused, not created.
-    ./oidc-multi-tree-login.patch
   ];
 
   build-system = [
