@@ -6,7 +6,9 @@
   buildPythonPackage,
   glibcLocales,
   intltool,
-  gexiv2,
+  # nixpkgs ≥ 26.11 names the GExiv2-0.10 ABI explicitly; `gexiv2` throws there.
+  gexiv2 ? null,
+  gexiv2_0_10 ? gexiv2,
   pango,
   gobject-introspection,
   wrapGAppsHook3,
@@ -87,7 +89,7 @@ buildPythonPackage rec {
   buildInputs = [
     gtk3
     pango
-    gexiv2
+    gexiv2_0_10
   ]
   # Map support
   ++ lib.optionals enableOSM [

@@ -43,7 +43,7 @@ let
   # pango/glib default to their -bin output (no typelibs) → use .out.
   typelibPkgs = with pkgs; [
     gobject-introspection at-spi2-core gtk3
-    glib.out pango.out gdk-pixbuf gexiv2 osm-gps-map harfbuzz
+    glib.out pango.out gdk-pixbuf (pkgs.gexiv2_0_10 or pkgs.gexiv2) osm-gps-map harfbuzz
   ];
   giTypelibPath = lib.concatMapStringsSep ":" (p: "${p}/lib/girepository-1.0") typelibPkgs;
 
