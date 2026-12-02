@@ -57,7 +57,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "gramps-web-api";
+  pname = "gramps-webapi"; # the project name: 26.11 checks pname against its metadata
   version = "3.26.2";
   pyproject = true;
 
