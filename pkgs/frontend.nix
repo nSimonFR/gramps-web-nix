@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "gramps-web";
-  version = "26.11.3";
+  version = "26.12.0";
 
   src = fetchFromGitHub {
     owner = "gramps-project";
     repo = "gramps-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-88a7zioODYr5BmxRuumaKDGPS3VLpuvTEulqk4C6VZ4=";
+    hash = "sha256-5H49k9d6aLvfH/MpPdBOhb0YC9V4UfZ9Z+Bbht1I5EU=";
   };
 
-  npmDepsHash = "sha256-Z79tRI2BnvbEIL5kEjRuE0WoyZ+fEj1DLjDHIqzO9Ys=";
+  npmDepsHash = "sha256-nl32N0rK9XqycysX+xL+V0JUbIlWptRZZmrwSj65l6Q=";
 
   installPhase = ''
     runHook preInstall
