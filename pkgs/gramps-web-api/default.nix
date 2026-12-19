@@ -58,14 +58,14 @@
 
 buildPythonPackage rec {
   pname = "gramps-webapi"; # the project name: 26.11 checks pname against its metadata
-  version = "3.27.0";
+  version = "3.27.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gramps-project";
     repo = "gramps-web-api";
     tag = "v${version}";
-    hash = "sha256-unyU+zbUruH5xV0jlX6YlKHNlqhOE+WkxsV4hZCrrBU=";
+    hash = "sha256-K+7IKzs7ihFBl210KLoy8B5EpIQd/ZGdls3nPMi33tU=";
   };
 
   patches = [
