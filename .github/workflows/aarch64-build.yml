@@ -1,0 +1,21 @@
+name: aarch64 build
+
+# nic-os runs Gramps Web on the rpi5 (aarch64-linux), but renovate.yml runs on
+# x86_64, only recomputes hashes and builds nothing. This check builds both
+# packages on a native arm64 runner, so a wrong hash, a new Python dependency or
+# an upstream build change fails the PR instead of nic-os's `build rpi5`.
+
+on:
+  pull_request:
+    paths: ["pkgs/**", "flake.nix", "flake.lock", "ci/**", ".github/workflows/aarch64-build.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Build gramps-web and gramps-web-api (aarch64-linux)
+        run: nix build -L --no-link .#packages.aarch64-linux.gramps-web .#packages.aarch64-linux.gramps-web-api
