@@ -44,6 +44,10 @@ let
           hash = "sha256-90U8Sj9ZdflMxVIjxNSP+cfY07Tj1yftJUntrrm4XVA=";
         };
       }));
+    # pytest-check 3.1.0's own suite fails under nixos-26.11's pytest on python3.14
+    # (test_locals verbosity asserts), and the 3.14 build is in no cache. It is only
+    # a test dependency of flask-limiter; the library itself is fine.
+    pytest-check = noCheck pyprev.pytest-check;
     gramps-web-api = noCheck (pyfinal.callPackage ./gramps-web-api { });
   };
 in
